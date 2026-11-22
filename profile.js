@@ -38,10 +38,10 @@ window.PROFILE = {
   "publications": [
     {
       "year": "2027",
-      "venue": "ICLR",
+      "venue": "CVPR",
       "title": "Context Persistence Calibration for Interactive Long Video Generation",
       "authors": "Yangguang Shao, Zhiyuan Wang, Baichuan Deng, Senmao Li, Quan Ji, Rui Ma, Yaxing Wang",
-      "summary": "Training-free video generation · Second author · ICLR 2027, under review.",
+      "summary": "Training-free video generation · Second author · Moved to CVPR 2027.",
       "abstract": "",
       "paper": "",
       "code": ""
@@ -51,7 +51,7 @@ window.PROFILE = {
       "venue": "ICLR",
       "title": "SubjectSwitch: Background-Preserving Subject Switching in Interactive Long Video Generation",
       "authors": "Ang Li, Baichuan Deng, Zhiyuan Wang, Senmao Li, Yaxing Wang, Yi Chang",
-      "summary": "Training-free video generation · Third author · ICLR 2027, under review.",
+      "summary": "Training-free video generation · Third author · ICLR 2027, under review · Reviewer scores 3, 3, 2.",
       "abstract": "",
       "paper": "",
       "code": ""
@@ -77,7 +77,7 @@ window.PROFILE = {
       "description": "Multi-agent coordination and real-time control"
     }
   ],
-  "updated": "Updated · October 2026",
+  "updated": "Updated · November 2026",
   "skills": [
     "Python",
     "PyTorch",
