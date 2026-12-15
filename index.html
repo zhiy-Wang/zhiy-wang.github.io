@@ -1,33 +1,118 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Zhiyuan Wang, AI undergraduate at Jilin University. Research in video generation, embodied AI, and world models.">
-<title>Zhiyuan Wang · Academic Homepage</title>
-<link rel="icon" href="avatar.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
-<script src="profile.js?v=20261122" defer></script><script src="main.js" defer></script>
-<script type="module" src="hero-ocean.js"></script>
-</head><body>
-<a class="skip" href="#about">Skip to content</a>
-<header class="topbar"><div class="topbar-inner"><a class="brand" href="#about">ZW<span> / academic homepage</span></a><nav aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#publications">Research</a><a href="#projects">Notes</a><a href="#awards">Awards</a></nav></div></header>
-<div class="layout">
-<aside class="profile" aria-label="Profile">
-<img id="avatar" class="avatar" src="avatar.jpg" alt="Zhiyuan Wang's avatar" width="168" height="168">
-<div class="name-line"><h1 id="name">Zhiyuan Wang</h1><span class="wave" aria-hidden="true">👋</span></div>
-<p id="role" class="role">AI Undergraduate · Jilin University</p><p class="affiliation" id="department">Undergraduate Researcher</p>
-<div class="profile-badge"><span class="status-dot" aria-hidden="true"></span> Exploring generative worlds</div>
-<div class="contact"><p><span aria-hidden="true">⌖</span><span id="location">Changchun, China</span></p><div id="contact-links"></div></div>
-<div class="side-rule"></div><p class="eyebrow">RESEARCH INTERESTS</p><div id="interests" class="interests"></div>
-<nav class="section-nav" aria-label="On this page"><a class="active" href="#about">About Me</a><a href="#experience">Research & Internship</a><a href="#publications">Research & Manuscripts</a><a href="#projects">Open Source and Notes</a><a href="#education">Education</a><a href="#awards">Honors and Awards</a></nav>
-</aside><main>
-<section id="about"><ascii-hero-background aria-hidden="true"><canvas class="ascii-ocean"></canvas></ascii-hero-background><div class="section-heading"><h2><span class="section-icon" aria-hidden="true">🎓</span> About Me</h2><span class="section-number">01</span></div><div id="bio"></div><p id="opportunity" class="opportunity"></p><p class="invitation">Interested in research collaboration? <a href="mailto:wangzy1624@mails.jlu.edu.cn">Let’s connect ↗</a></p></section>
-<section id="experience"><div class="section-heading"><h2><span class="section-icon" aria-hidden="true">🔬</span> Research & Internship Experience</h2><span class="section-number">02</span></div><div id="experience-list" class="experience-list"></div></section>
-<section id="publications"><div class="section-heading"><h2><span class="section-icon" aria-hidden="true">📚</span> Research & Manuscripts</h2><span class="section-number">03</span></div><div class="pub-toolbar"><div class="filters" role="group" aria-label="Filter manuscripts by year"></div></div><div id="publication-list" aria-live="polite"></div></section>
-<section id="projects"><div class="section-heading"><h2><span class="section-icon" aria-hidden="true">💻</span> Open Source and Notes</h2><span class="section-number">04</span></div><div id="project-list"></div><div class="skills"><p class="eyebrow">TOOLS I WORK WITH</p><div id="skill-list" class="skill-list"></div></div></section>
-<section id="education"><div class="section-heading"><h2><span class="section-icon" aria-hidden="true">🏛️</span> Education</h2><span class="section-number">05</span></div><div id="education-list" class="education-list"></div></section>
-<section id="awards"><div class="section-heading"><h2><span class="section-icon" aria-hidden="true">🏆</span> Honors and Awards</h2><span class="section-number">06</span></div><ul class="plain-list" id="awards-list"></ul></section>
-<footer id="contact"><div><strong id="footer-name">Zhiyuan Wang</strong><p>Open to ideas, conversations, and collaboration.</p><a href="mailto:wangzy1624@mails.jlu.edu.cn">wangzy1624@mails.jlu.edu.cn</a></div><button class="text-button" id="back-top" type="button">Back to top ↑</button><p class="footer-note">Academic homepage · <span id="updated"></span><a href="https://github.com/zhiy-Wang" target="_blank" rel="noopener noreferrer">Find me on GitHub ↗</a></p></footer>
-</main></div>
-<dialog id="resource-dialog"><button class="dialog-close" aria-label="Close dialog" type="button">×</button><p class="eyebrow">LET’S CONNECT</p><h2 id="dialog-title">Contact</h2><p id="dialog-description"></p><button class="dialog-done" type="button">Got it</button></dialog>
-<noscript><p class="noscript">Please enable JavaScript to display the profile and research details.</p></noscript>
-</body></html>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Zhiyuan Wang, AI undergraduate at Jilin University and research intern at Fudan University. Streaming long video generation and agentic video generation.">
+  <title>Zhiyuan Wang · Streaming and Agentic Video Generation</title>
+  <link rel="icon" href="avatar.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script>document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light'</script>
+  <script src="profile.js?v=4" defer></script>
+  <script src="main.js?v=4" defer></script>
+  <script src="whale-points.js" defer></script>
+  <script src="whale.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="mail" viewBox="0 0 24 24">
+        <rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>
+      </symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M12 .8A11.5 11.5 0 0 0 8.4 23c.6.1.8-.2.8-.55v-2.1c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.11-.75.41-1.26.74-1.55-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.47.11-3.06 0 0 .96-.31 3.16 1.18a11.1 11.1 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.77.11 3.06.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.25 5.68.42.35.78 1.05.78 2.12v3.12c0 .35.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"/>
+      </symbol>
+      <symbol id="wechat" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M15.9 8.15C11.2 8.3 8 11.5 8 15.3l.07.8-1.95-.4-3.1 1.6.83-2.95C2 13.14.9 11.45.9 9.45c0-3.7 3.58-6.7 8-6.7 3.85 0 7.2 2.3 7.9 5.4ZM5 7.6a1 1 0 1 0 2 0 1 1 0 1 0-2 0Zm5.6 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0ZM16.13 9.3c3.84 0 6.97 2.61 6.97 5.83 0 1.82-.96 3.39-2.49 4.49l.68 2.46-2.66-1.42a8 8 0 0 1-2.5.35c-3.87 0-7-2.64-7-5.88s3.13-5.83 7-5.83Zm-3.45 4.24a.9.9 0 1 0 1.8 0 .9.9 0 1 0-1.8 0Zm4.9 0a.9.9 0 1 0 1.8 0 .9.9 0 1 0-1.8 0Z"/>
+      </symbol>
+      <symbol id="cv" viewBox="0 0 24 24">
+        <path d="M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8Zm0 0v6h6M8 12h8M8 16h6"/>
+      </symbol>
+      <symbol id="rednote" viewBox="0 0 32 24">
+        <rect x="0" y="0" width="32" height="24" rx="6" fill="currentColor" stroke="none"/>
+        <text x="16" y="15.6" fill="var(--page)" stroke="none" font-size="9.4" font-weight="800" text-anchor="middle" lang="zh-CN">小红书</text>
+      </symbol>
+    </defs>
+  </svg>
+  <a class="skip" href="#about">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#about"><img src="avatar.jpg" alt="" width="36" height="36">Zhiyuan Wang</a>
+      <button id="theme" aria-label="Dark mode" aria-pressed="false">
+        <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13.1A9.1 9.1 0 0 1 10.9 3 9.1 9.1 0 1 0 21 13.1Z"/></svg>
+        <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+      <button id="menu" aria-label="Navigation menu" aria-controls="navigation" aria-expanded="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg>
+      </button>
+      <nav id="navigation" aria-label="Main">
+        <a href="#about" aria-current="location">About</a>
+        <a href="#publications">Research</a>
+        <a href="#experience">Experience</a>
+        <a href="#awards">Awards</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="about">
+      <div class="intro">
+        <h1>Zhiyuan Wang</h1>
+        <p>I'm a third-year AI undergraduate at <a href="#education">Jilin University</a> and a research intern at <a href="#fudan">Fudan University</a>.</p>
+        <p class="research-overview">My research focuses on controllable video generation, from planning a scene to guiding how it unfolds in real time.</p>
+        <dl class="interests" aria-label="Research interests">
+          <dt>Streaming long video generation</dt>
+          <dd>I combine bidirectional diffusion with autoregressive generation to keep long videos consistent as prompts change in real time.</dd>
+          <dt>Agentic video generation</dt>
+          <dd>I study how agents plan scenes, coordinate tools and use feedback to refine the videos they generate.</dd>
+        </dl>
+        <p class="opportunity">Seeking PhD or MPhil opportunities in generative AI and embodied AI.</p>
+        <div class="contacts">
+          <a href="mailto:wangzy1624@mails.jlu.edu.cn" title="wangzy1624@mails.jlu.edu.cn"><svg aria-hidden="true"><use href="#mail"/></svg>Email</a>
+          <a href="https://github.com/zhiy-Wang" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+          <button id="chat" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#wechat"/></svg>WeChat</button>
+          <a href="https://www.xiaohongshu.com/user/profile/67ff863a000000000a03fe1d" class="xiaohongshu" title="Xiaohongshu · 95323354226" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="rednote"><use href="#rednote"/></svg>Xiaohongshu</a>
+          <a href="Zhiyuan-Wang-CV.pdf" class="cv" title="English CV (PDF)" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#cv"/></svg>CV</a>
+        </div>
+      </div>
+      <button type="button" class="ocean" aria-label="Pause whale animation">
+        <svg viewBox="0 0 600 400" class="orbit" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width=".8">
+            <ellipse cx="300" cy="205" rx="283" ry="95" transform="rotate(-19 300 205)" stroke-dasharray="2 4"/>
+            <ellipse cx="300" cy="205" rx="206" ry="131" transform="rotate(21 300 205)" opacity=".32"/>
+          </g>
+          <g fill="currentColor">
+            <circle cx="80.5" cy="213.4" r="3"/>
+            <circle cx="438.2" cy="332.4" r="3.5"/>
+            <circle cx="432.3" cy="78.2" r="2.5"/>
+            <circle cx="203.2" cy="65.2" r="2.2"/>
+          </g>
+          <path id="star" d="M0-10Q.65 0 9 0Q.65 0 0 10Q-.65 0-9 0Q-.65 0 0-10" fill="currentColor" transform="translate(144 123)"/>
+          <use href="#star" x="373" y="161"/><use href="#star" x="206" y="-69"/>
+        </svg>
+        <canvas width="1200" height="800" aria-hidden="true"></canvas>
+      </button>
+    </section>
+    <section id="publications">
+      <h2>Selected Research</h2>
+      <div id="papers"></div>
+    </section>
+    <section id="experience">
+      <h2>Experience</h2>
+      <div id="positions"></div>
+    </section>
+    <div class="credentials">
+      <section id="education"><h2>Education</h2><div id="degrees"></div></section>
+      <section id="awards"><h2>Honors and Awards</h2><ul id="honors"></ul></section>
+    </div>
+    <noscript>Please enable JavaScript to view my research, experience and awards.</noscript>
+  </main>
+  <footer class="wrap">
+    <div><span>Zhiyuan Wang · Changchun, China</span><a href="mailto:wangzy1624@mails.jlu.edu.cn">wangzy1624@mails.jlu.edu.cn</a></div>
+    <a href="#about">Back to top ↑</a>
+  </footer>
+  <dialog>
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <div id="details"></div>
+  </dialog>
+</body>
+</html>

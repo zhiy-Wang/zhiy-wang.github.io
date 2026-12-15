@@ -1,135 +1,142 @@
-(() => {
-  const p = window.PROFILE;
-  const el = id => document.getElementById(id);
-  const make = (tag, cls, text) => {
-    const node = document.createElement(tag);
-    if (cls) node.className = cls;
-    if (text !== undefined) node.textContent = text;
-    return node;
-  };
-  const externalLink = (text, url, cls) => {
-    const a = make('a', cls, text);
-    a.href = url;
-    if (!url.startsWith('mailto:')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-    return a;
-  };
-  const dialog = el('resource-dialog');
-  function showDialog(title, description) {
-    el('dialog-title').textContent = title;
-    el('dialog-description').textContent = description;
-    dialog.showModal();
-  }
-  for (const key of ['name', 'role', 'department', 'location', 'updated']) el(key).textContent = p[key];
-  el('location').parentElement.hidden = !p.location;
-  el('footer-name').textContent = p.name;
-  document.title = p.name + ' · Academic Homepage';
-  el('avatar').src = p.avatar;
-  el('avatar').alt = p.name + "'s avatar";
-  p.contacts.forEach(c => {
-    const row = make('p');
-    const icon = make('span', null, c.icon);
-    icon.setAttribute('aria-hidden', 'true'); row.append(icon);
-    if (c.url) {
-      const a = externalLink(c.label, c.url);
-      a.title = c.url.startsWith('mailto:') ? c.url.slice(7) : c.url;
-      row.append(a);
-    } else if (c.value) {
-      const button = make('button', null, c.label);
-      button.type = 'button'; button.onclick = () => showDialog(c.label, c.value);
-      row.append(button);
-    }
-    el('contact-links').append(row);
-  });
-  p.interests.forEach(text => el('interests').append(make('span', null, text)));
-  p.bio.forEach(text => el('bio').append(make('p', null, text)));
-  el('opportunity').textContent = p.opportunity;
-  p.experience.forEach(item => {
-    const row = make('article', 'experience');
-    const icon = make('span', 'experience-icon', item.icon);
-    icon.setAttribute('aria-hidden', 'true'); row.append(icon);
-    const body = make('div'); const heading = make('div', 'experience-heading');
-    heading.append(make('h3', null, item.institution), make('span', item.status === 'Present' ? 'status present' : 'status', item.status));
-    body.append(heading, make('p', 'experience-role', item.role + (item.advisor ? ' · ' + item.advisor : '')), make('p', 'experience-description', item.description));
-    row.append(body); el('experience-list').append(row);
-  });
-  function renderPublications(year) {
-    el('publication-list').replaceChildren();
-    p.publications.filter(item => year === 'All' || item.year === year).forEach(item => {
-      const row = make('article', 'publication');
-      row.append(make('span', 'venue', item.venue + ' · ' + item.year));
-      const content = make('div'); content.append(make('h3', 'pub-title', item.title));
-      const authors = make('p', 'authors');
-      item.authors.split(p.authorName).forEach((part, i) => {
-        if (i) authors.append(make('strong', null, p.authorName));
-        authors.append(document.createTextNode(part));
-      });
-      content.append(authors, make('p', 'pub-summary', item.summary));
-      const links = make('div', 'pub-links');
-      if (item.paper) links.append(externalLink('Paper ↗', item.paper));
-      if (item.code) links.append(externalLink('Code ↗', item.code));
-      if (item.abstract) {
-        const button = make('button', 'abstract-button', 'Abstract');
-        button.type = 'button'; button.onclick = () => showDialog(item.title, item.abstract);
-        links.append(button);
-      }
-      if (links.children.length) content.append(links);
-      row.append(content); el('publication-list').append(row);
-    });
-  }
-  const years = [...new Set(p.publications.map(item => item.year))].sort().reverse();
-  ['All', ...years].forEach((year, i) => {
-    const button = make('button', null, year);
-    button.type = 'button'; button.setAttribute('aria-pressed', String(i === 0));
-    button.onclick = () => {
-      document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-      renderPublications(year);
+const profile = window.PROFILE;
+const byId = id => document.getElementById(id);
+const make = (tag, text, cls) => {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (cls) el.className = cls;
+  return el;
+};
+function link(text, href) {
+  const a = make('a', text);
+  a.href = href;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  return a;
+}
+
+const theme = byId('theme');
+const root = document.documentElement;
+theme.setAttribute('aria-pressed', root.dataset.theme === 'dark');
+theme.onclick = () => {
+  const dark = root.dataset.theme !== 'dark';
+  root.dataset.theme = dark ? 'dark' : 'light';
+  theme.setAttribute('aria-pressed', dark);
+  localStorage.setItem('theme', root.dataset.theme);
+};
+
+const dialog = document.querySelector('dialog');
+function showDetails(title, content, type = 'abstract') {
+  dialog.className = type;
+  dialog.setAttribute('aria-label', title);
+  byId('details').replaceChildren(content);
+  dialog.showModal();
+}
+byId('chat').onclick = () => {
+  const card = new Image();
+  card.src = 'wechat.jpg';
+  card.alt = 'Scan the QR code to add me on WeChat';
+  showDetails('WeChat contact card', card, 'wechat-card');
+};
+dialog.onclick = event => {
+  if (event.target !== dialog) return;
+  const r = dialog.getBoundingClientRect();
+  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+};
+
+const papers = byId('papers');
+for (const item of profile.publications) {
+  const paper = make('article', '', 'paper');
+  if (item.image) {
+    const zoom = make('button', '', 'diagram');
+    zoom.setAttribute('aria-label', 'Enlarge diagram: ' + item.imageAlt);
+    zoom.setAttribute('aria-haspopup', 'dialog');
+    const image = new Image();
+    image.src = item.image;
+    image.alt = item.imageAlt;
+    zoom.append(image);
+    zoom.onclick = () => {
+      const full = link('', item.image);
+      full.title = 'Open full resolution';
+      full.append(image.cloneNode());
+      showDetails(item.imageAlt, full, 'figure');
     };
-    document.querySelector('.filters').append(button);
+    paper.append(zoom);
+  }
+  const body = make('div');
+  const authors = make('p', '', 'authors');
+  item.authors.split(', ').forEach((name, i) => {
+    if (i) authors.append(', ');
+    const url = profile.advisors['Prof. ' + name];
+    if (url) authors.append(link(name, url));
+    else authors.append(name === profile.authorName ? make('strong', name) : name);
   });
-  document.querySelector('.filters').hidden = years.length < 2;
-  renderPublications('All');
-  p.projects.forEach(item => {
-    const row = make('article', 'project'); const title = make('h3');
-    const icon = make('span', 'project-icon', item.icon); icon.setAttribute('aria-hidden', 'true');
-    title.append(icon, externalLink(item.name + ' ↗', item.url));
-    row.append(title, make('p', null, item.description));
-    const badges = make('div', 'project-badges');
-    item.tags.forEach(tag => badges.append(make('span', 'tag', tag)));
-    const stars = externalLink('', item.url + '/stargazers', 'stars');
-    const img = document.createElement('img');
-    img.src = 'https://img.shields.io/github/stars/' + item.repo + '?style=social';
-    img.alt = item.name + ' GitHub stars'; img.width = 80; img.height = 20; img.loading = 'lazy';
-    img.onerror = () => { stars.textContent = '★ View on GitHub'; };
-    stars.append(img); badges.append(stars); row.append(badges);
-    el('project-list').append(row);
-  });
-  const skillSymbols = { Python: '🐍', PyTorch: '🔥', Linux: '🐧', Git: '⑂', 'Computer Vision': '◉', 'Generative Models': '✦' };
-  p.skills.forEach(skill => {
-    const badge = make('span', 'skill-badge'); const symbol = make('span', null, skillSymbols[skill] || '•');
-    symbol.setAttribute('aria-hidden', 'true'); badge.append(symbol, document.createTextNode(skill));
-    el('skill-list').append(badge);
-  });
-  p.education.forEach(item => {
-    const row = make('div', 'education'); row.append(make('time', null, item.dates));
-    const body = make('div'); body.append(make('h3', null, item.degree), make('p', null, item.institution), make('p', 'detail', item.detail));
-    row.append(body); el('education-list').append(row);
-  });
-  p.awards.forEach(item => {
-    const row = make('li'); row.append(make('span', 'award-year', item.year));
-    const body = make('div'); body.append(make('strong', null, item.title), make('span', 'award-description', item.description));
-    row.append(body); el('awards-list').append(row);
-  });
-  dialog.querySelectorAll('button').forEach(button => button.onclick = () => dialog.close());
-  dialog.onclick = event => {
-    if (event.target !== dialog) return;
-    const r = dialog.getBoundingClientRect();
-    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
-  };
-  el('back-top').onclick = () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) document.querySelectorAll('.section-nav a').forEach(a => a.classList.toggle('active', a.hash === '#' + entry.target.id));
-    });
-  }, { rootMargin: '-10% 0px -65% 0px' });
-  document.querySelectorAll('main section').forEach(section => observer.observe(section));
-})();
+  body.append(make('h3', item.title), authors, make('p', item.summary, 'summary'));
+  const links = make('div', '', 'resources');
+  if (item.paper) links.append(link('Paper ↗', item.paper));
+  if (item.code) links.append(link('Code ↗', item.code));
+  if (item.abstract) {
+    const button = make('button', 'Abstract');
+    button.onclick = () => showDetails(item.title, item.abstract);
+    links.append(button);
+  }
+  if (links.childElementCount) body.append(links);
+  paper.append(body);
+  papers.append(paper);
+}
+
+for (const item of profile.experience) {
+  const row = make('article', '', 'position');
+  if (item.id) row.id = item.id;
+  const body = make('div');
+  const role = make('p', item.role + ' · ', 'role');
+  role.append(link(item.advisor, profile.advisors[item.advisor]));
+  body.append(make('h3', item.institution), role, make('p', item.description));
+  row.append(make('span', item.status, 'period'), body);
+  byId('positions').append(row);
+}
+for (const item of profile.education) {
+  const advisor = make('p', 'Advisor: ');
+  advisor.append(link(item.advisor, profile.advisors[item.advisor]));
+  byId('degrees').append(make('h3', item.institution), make('p', item.degree), advisor);
+}
+for (const item of profile.awards) {
+  const li = make('li');
+  const body = make('div');
+  body.append(make('h3', item.title), make('p', item.description));
+  li.append(make('span', item.year, 'period'), body);
+  byId('honors').append(li);
+}
+
+const menu = byId('menu');
+const nav = byId('navigation');
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', open);
+  nav.classList.toggle('open', open);
+}
+menu.onclick = () => setMenu(!nav.classList.contains('open'));
+document.addEventListener('click', event => {
+  if (nav.classList.contains('open') && !menu.contains(event.target)) setMenu(false);
+});
+nav.addEventListener('focusout', event => {
+  if (!nav.contains(event.relatedTarget) && event.relatedTarget !== menu) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+const entries = [...nav.querySelectorAll('a')].map(a => [a, document.querySelector(a.hash)]);
+function highlightSection() {
+  const bottom = scrollY + innerHeight >= root.scrollHeight - 2;
+  const target = entries.find(([a, section]) => a.hash === location.hash && section.getBoundingClientRect().top >= 0);
+  const active = bottom ? target || entries.at(-1) : entries.findLast(([, section]) => section.getBoundingClientRect().top <= 155);
+  for (const [a] of entries) {
+    if (a === active?.[0]) a.setAttribute('aria-current', 'location');
+    else a.removeAttribute('aria-current');
+  }
+}
+addEventListener('scroll', highlightSection, { passive: true });
+addEventListener('resize', highlightSection);
+addEventListener('hashchange', highlightSection);
+highlightSection();
