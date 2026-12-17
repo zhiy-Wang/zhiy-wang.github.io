@@ -2,6 +2,17 @@ window.PROFILE = {
   "authorName": "Zhiyuan Wang",
   "publications": [
     {
+      "title": "SubjectSwitch: Background-Preserving Subject Switching in Interactive Long Video Generation",
+      "authors": "Ang Li, Baichuan Deng, Zhiyuan Wang, Senmao Li, Yaxing Wang, Yi Chang",
+      "summary": "We explore how to switch subjects mid-video while preserving the scene, without additional training.",
+      "abstract": "",
+      "paper": "",
+      "code": "",
+      "image": "subjectswitch-architecture.png",
+      "imageAlt": "SubjectSwitch architecture with subject-aware KV cache routing and counterfactual sink replay suppression",
+      "acceptance": "ICLR 2027 · Accepted"
+    },
+    {
       "title": "Context Persistence Calibration for Interactive Long Video Generation",
       "authors": "Yangguang Shao, Zhiyuan Wang, Baichuan Deng, Senmao Li, Quan Ji, Rui Ma, Yaxing Wang",
       "summary": "We study how to retain relevant context across prompt changes without retraining the video model.",
@@ -10,16 +21,6 @@ window.PROFILE = {
       "code": "",
       "image": "cpc-architecture.png",
       "imageAlt": "CPC pipeline with a Semantic Anchor and Adaptive Sink Regulation"
-    },
-    {
-      "title": "SubjectSwitch: Background-Preserving Subject Switching in Interactive Long Video Generation",
-      "authors": "Ang Li, Baichuan Deng, Zhiyuan Wang, Senmao Li, Yaxing Wang, Yi Chang",
-      "summary": "We explore how to switch subjects mid-video while preserving the scene, without additional training.",
-      "abstract": "",
-      "paper": "",
-      "code": "",
-      "image": "subjectswitch-architecture.png",
-      "imageAlt": "SubjectSwitch architecture with subject-aware KV cache routing and counterfactual sink replay suppression"
     }
   ],
   "experience": [

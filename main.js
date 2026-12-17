@@ -70,6 +70,7 @@ for (const item of profile.publications) {
     if (url) authors.append(link(name, url));
     else authors.append(name === profile.authorName ? make('strong', name) : name);
   });
+  if (item.acceptance) body.append(make('p', item.acceptance, 'acceptance'));
   body.append(make('h3', item.title), authors, make('p', item.summary, 'summary'));
   const links = make('div', '', 'resources');
   if (item.paper) links.append(link('Paper ↗', item.paper));
