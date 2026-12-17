@@ -71,9 +71,10 @@ for (const item of profile.publications) {
     else authors.append(name === profile.authorName ? make('strong', name) : name);
   });
   if (item.acceptance) body.append(make('p', item.acceptance, 'acceptance'));
-  body.append(make('h3', item.title), authors, make('p', item.summary, 'summary'));
+  const title = make('h3');
+  title.append(item.paper ? link(item.title, item.paper) : item.title);
+  body.append(title, authors, make('p', item.summary, 'summary'));
   const links = make('div', '', 'resources');
-  if (item.paper) links.append(link('Paper ↗', item.paper));
   if (item.code) links.append(link('Code ↗', item.code));
   if (item.abstract) {
     const button = make('button', 'Abstract');

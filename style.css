@@ -114,6 +114,8 @@ main > section:not(#about), .credentials { border-top: 1px solid var(--line); pa
 .authors a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line) }
 .authors a:hover { color: var(--blue) }
 .paper h3 { font-size: 21px; line-height: 1.35; text-wrap: pretty }
+.paper h3 a { color: inherit }
+.paper h3 a:hover, .paper h3 a:focus-visible { color: var(--blue) }
 .acceptance { color: var(--blue); font-size: 14px; font-weight: 650; margin-bottom: 6px }
 .authors { margin-top: 9px; color: var(--muted); line-height: 1.62 }
 .summary { margin-top: 7px; font-size: 15px }

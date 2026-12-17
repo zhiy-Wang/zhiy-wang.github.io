@@ -6,7 +6,7 @@ window.PROFILE = {
       "authors": "Ang Li, Baichuan Deng, Zhiyuan Wang, Senmao Li, Yaxing Wang, Yi Chang",
       "summary": "We explore how to switch subjects mid-video while preserving the scene, without additional training.",
       "abstract": "",
-      "paper": "",
+      "paper": "https://openreview.net/forum?id=thHcQOYkUK",
       "code": "",
       "image": "subjectswitch-architecture.png",
       "imageAlt": "SubjectSwitch architecture with subject-aware KV cache routing and counterfactual sink replay suppression",
